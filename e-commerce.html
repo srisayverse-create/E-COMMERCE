@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srishaverse - Premium E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 1.5s ease-out forwards; }
+        .animate-slide { animation: slideUp 1s ease forwards; }
+        .scroll-opacity { opacity: 0; transition: all 0.6s ease-out; }
+        .scroll-opacity.show { opacity: 1; }
+        .hero-text { text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .photo-scroll { scroll-behavior: smooth; }
+        .photo-strip { animation: scrollRight 30s linear infinite; }
+        @keyframes scrollRight { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .delay-1 { animation-delay: 0.3s; } .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; } .delay-4 { animation-delay: 1.2s; }
+        .gradient-bg { background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white shadow-md z-40">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://lh3.googleusercontent.com/a/ACg8ocKM8T1d41UKME0WpCxvDVtiWe79qwaH4iyxaaeDKSSxKAUAC4A=s360-c-no" alt="Srishaverse logo" class="h-10 mr-3">
+                <span class="text-2xl font-bold text-purple-800"> Srisayverse</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-purple-600 font-medium nav-link">Home</a>
+                <a href="#services" class="text-gray-700 hover:text-purple-600 font-medium nav-link">Services</a>
+                <a href="#portfolio" class="text-gray-700 hover:text-purple-600 font-medium nav-link">Portfolio</a>
+                <a href="#about" class="text-gray-700 hover:text-purple-600 font-medium nav-link">About</a>
+                <a href="#contact" class="text-gray-700 hover:text-purple-600 font-medium nav-link">Contact</a>
+            </div>
+            <button class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="animate-fade">
+            <h1 class="text-5xl font-bold text-purple-800">Srisayverse</h1>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 hero-text">Transform Your Digital Presence</h1>
+                    <p class="text-xl mb-8 leading-relaxed">Premium e-commerce solutions that boost sales and enhance customer experience.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all">Get Started</button>
+                        <button class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-white hover:text-purple-600 transition-all">Learn More</button>
+                    </div>
+                </div>
+                <div class="animate-slide">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fae1766a-7e66-40f8-b2a9-3c479e8af327.png" alt="Digital commerce solutions dashboard" class="rounded-xl shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 scroll-opacity">Our Services</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 p-8 rounded-xl scroll-opacity delay-1">
+                    <div class="text-purple-600 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">E-Commerce Development</h3>
+                    <p class="text-gray-600">Custom online stores built with the latest technologies.</p>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl scroll-opacity delay-2">
+                    <div class="text-purple-600 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX Design</h3>
+                    <p class="text-gray-600">Beautiful interfaces that enhance user experience.</p>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl scroll-opacity delay-3">
+                    <div class="text-purple-600 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Digital Marketing</h3>
+                    <p class="text-gray-600">Comprehensive strategies to grow your online presence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 scroll-opacity delay-1">Our Portfolio</h2>
+            <div class="relative h-72 overflow-hidden mb-12">
+                <div class="photo-strip absolute flex space-x-8">
+                    <div class="flex flex-col rounded-xl overflow-hidden shadow-lg w-80">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/38cab04a-8f37-476c-85a9-9a9a5cc34605.png" alt="Fashion e-commerce dashboard" class="h-64 w-full object-cover">
+                        <div class="bg-white p-4">
+                            <h3 class="font-bold text-lg">Luxe Fashion</h3>
+                            <p class="text-sm text-gray-600">Responsive e-commerce site</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col rounded-xl overflow-hidden shadow-lg w-80">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5eaf69bb-e25e-4fa8-9561-1a64eaba04fe.png" alt="Electronics store interface" class="h-64 w-full object-cover">
+                        <div class="bg-white p-4">
+                            <h3 class="font-bold text-lg">Tech Haven</h3>
+                            <p class="text-sm text-gray-600">Interactive product showcase</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col rounded-xl overflow-hidden shadow-lg w-80">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/144cbbf6-2151-49ee-aefd-63dbf2f4bf99.png" alt="Jewelry e-commerce platform" class="h-64 w-full object-cover">
+                        <div class="bg-white p-4">
+                            <h3 class="font-bold text-lg">Gilded Treasures</h3>
+                            <p class="text-sm text-gray-600">Luxury product presentation</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col rounded-xl overflow-hidden shadow-lg w-80">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ecbe56db-f61c-4cf7-b94c-08864f60e9a5.png" alt="Home decor shopping experience" class="h-64 w-full object-cover">
+                        <div class="bg-white p-4">
+                            <h3 class="font-bold text-lg">Urban Living</h3>
+                            <p class="text-sm text-gray-600">3D room visualization</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center scroll-opacity delay-2">
+                <button class="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-700 transition-all">View Full Portfolio</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 scroll-opacity">Client Testimonials</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 p-6 rounded-xl scroll-opacity delay-1">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a91956fa-2956-42f1-85ba-fe4f044a076c.png" alt="Sarah Johnson, CEO of Retail Corp" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-gray-600 text-sm">CEO, Retail Corp</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"Our online sales increased by 300% after Srishaverse redesigned our e-commerce platform."</p>
+                </div>
+                <div class="card-hover bg-gray-50 p-6 rounded-xl scroll-opacity delay-2">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d9ae8e1f-d146-4173-bcf4-6f27fafe16be.png" alt="Michael Chen, Founder of TechStart" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Michael Chen</h4>
+                            <p class="text-gray-600 text-sm">Founder, TechStart</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"The team delivered exceptional results on time and within budget. Highly recommended!"</p>
+                </div>
+                <div class="card-hover bg-gray-50 p-6 rounded-xl scroll-opacity delay-3">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9c9f2297-fb66-446a-b7f1-5f6af9fe3704.png" alt="Emma Rodriguez, Marketing Director at StyleHub" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Emma Rodriguez</h4>
+                            <p class="text-gray-600 text-sm">Marketing Director, StyleHub</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"Their attention to detail and creative solutions transformed our online presence."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="gradient-bg py-20 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6 scroll-opacity delay-1">Ready to transform your e-commerce business?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto scroll-opacity delay-2">Let's discuss how we can help you achieve your goals.</p>
+            <div class="scroll-opacity delay-3">
+                <button class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all mr-4">Get Started</button>
+                <button class="border-2 border-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-white hover:text-purple-600 transition-all">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Srishaverse</h3>
+                    <p class="text-gray-400">Premium e-commerce solutions for businesses of all sizes.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">E-Commerce Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">UI/UX Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Portfolio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#"><img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3128cb83-9c24-4be1-b524-08b9ba069cf9.png" alt="Facebook" class="w-8 h-8"></a>
+                        <a href="#"><img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cf694ca8-cb3b-430b-9100-7cbfdcfdf9d3.png" alt="Twitter" class="w-8 h-8"></a>
+                        <a href="#"><img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ab8e8773-6e5c-4e31-bbb8-001b24d91d0d.png" alt="Instagram" class="w-8 h-8"></a>
+                        <a href="#"><img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/079d1978-b11a-4904-b6ea-7bd1266e80d0.png" alt="LinkedIn" class="w-8 h-8"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-gray-400 text-sm text-center">
+                <p>© 2023 Srishaverse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.md\\:hidden');
+            const mobileMenuLinks = document.querySelector('.md\\:flex');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenuLinks.classList.toggle('hidden');
+                mobileMenuLinks.classList.toggle('flex');
+                mobileMenuLinks.classList.add('absolute', 'top-16', 'left-0', 'right-0', 
+                    'bg-white', 'p-4', 'shadow-md', 'flex-col');
+            })});
+
+        // Loading animation
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // Scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollElements = document.querySelectorAll('.scroll-opacity');
+            
+            const elementInView = (el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (elementTop <= (window.innerHeight * 0.75));
+            };
+            
+            const displayScrollElement = (element) => {
+                element.classList.add('show');
+            };
+            
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el)) {
+                        displayScrollElement(el);
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', () => {
+                handleScrollAnimation();
+            });
+            
+            // Initialize check
+            handleScrollAnimation();
+        });
+    </script>
+</body>
+</html>
